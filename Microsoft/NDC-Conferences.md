@@ -6,6 +6,8 @@
 
 [Tracking every ship in Norwegian waters - Peter Ryen Bull - NDC Oslo 2026 NDC Conferences](https://www.youtube.com/watch?v=6GLYeaxhl98)  
 
+[The 3D Engine Nobody Asked For (But I Had to Make) - Jarle Adolfsen - NDC Oslo 2026 NDC Conferences](https://www.youtube.com/watch?v=DO1o__LZf-8)    
+
 ---
 
 [Build your own self evolving dev tools an make yourself unique - Steve Sanderson - NDC Oslo 2026 NDC Conferences](https://www.youtube.com/watch?v=yDLnn9OAHbE)  
