@@ -102,3 +102,71 @@ set-remotedomain):
   documents the `AutoForwardEnabled` setting used to control automatic forwarding for remote domains.
 
 ---
+
+# How does DKIM signing work?
+
+`DKIM (DomainKeys Identified Mail) signing` attaches a cryptographic digital signature to 
+an outgoing email's headers so the receiving server can verify the sender's domain and 
+confirm the message wasn't altered in transit. 
+
+`Unlike encryption`, DKIM doesn't hide the email content—it proves authenticity and integrity. 
+
+[1] (https://www.proofpoint.com/uk/threat-reference/dkim?googsrc=ai-uk), 
+[2] (https://en.wikipedia.org/wiki/DKIM?googsrc=ai-uk), 
+[3] (https://www.fortinet.com/resources/cyberglossary/dkim-record?googsrc=ai-uk)
+
+## How the Signing Process Works
+
+1. Select content to sign: 
+The sending mail server picks key headers (like From, Subject, and Date) and the message body. 
+[1] (https://www.proofpoint.com/uk/threat-reference/dkim?googsrc=ai-uk), 
+[2] (https://www.valimail.com/dkim/?googsrc=ai-uk)
+
+2. Canonicalize and hash: 
+The server standardizes formatting (canonicalization) and generates cryptographic hashes 
+for the body and the selected headers. 
+
+[1] (https://www.cloudflare.com/learning/dns/dns-records/dns-dkim-record/?googsrc=ai-uk), 
+[2] (https://en.wikipedia.org/wiki/DKIM?googsrc=ai-uk)
+
+3. Encrypt with a private key: 
+It encrypts the combined hash using a private key kept secret on the sending side 
+to create the digital signature. 
+
+[1] (https://www.proofpoint.com/uk/threat-reference/dkim?googsrc=ai-uk), 
+[2] (https://www.cloudflare.com/learning/dns/dns-records/dns-dkim-record/?googsrc=ai-uk), 
+[3] (https://en.wikipedia.org/wiki/DKIM?googsrc=ai-uk)
+
+4. Add the DKIM-Signature header: 
+The server inserts a DKIM-Signature header into the email containing the signature and metadata tags. 
+
+[1] (https://www.valimail.com/dkim/?googsrc=ai-uk)
+
+## Key Tags in a DKIM-Signature Header
+
+- d= (Domain): The domain claiming responsibility for signing the email (e.g., example.com).
+- s= (Selector): The name used to find the matching public key in DNS (e.g., selector1._domainkey.example.com).
+- a= (Algorithm): The signing and hashing algorithm used, commonly rsa-sha256.
+- h= (Headers): The list of header fields included in the signature.
+- bh= (Body hash): The hash of the email body.
+- b= (Signature): The encrypted digital signature itself. 
+
+[1] (https://www.cloudflare.com/learning/dns/dns-records/dns-dkim-record/?googsrc=ai-uk), 
+[2] (https://www.valimail.com/dkim/?googsrc=ai-uk)
+
+## How the Receiver Verifies It
+
+The receiving mail server looks up the domain's public key in DNS using the `s= selector` and `d= domain`. 
+It uses that public key to decrypt the `b= signature` and compares the result against freshly computed 
+hashes of the received headers and body. If everything matches, DKIM passes. 
+
+[1] (https://knowledge.workspace.google.com/admin/security/set-up-dkim?googsrc=ai-uk), 
+[2] (https://www.proofpoint.com/uk/threat-reference/dkim?googsrc=ai-uk), 
+[3] (https://en.wikipedia.org/wiki/DKIM?googsrc=ai-uk), [4] (https://www.valimail.com/dkim/?googsrc=ai-uk)
+
+For a deeper walkthrough, see Proofpoint's DKIM guide or the DKIM Wikipedia article. 
+
+[1] (https://www.proofpoint.com/uk/threat-reference/dkim?googsrc=ai-uk),  
+[2] (https://en.wikipedia.org/wiki/DKIM?googsrc=ai-uk)  
+
+---
