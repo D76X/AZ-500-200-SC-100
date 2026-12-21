@@ -9,7 +9,12 @@ You have 14 days to complete each attempt before it expires.
 
 # Q03
 
-A security architect is designing security requirements for an Azure PaaS environment that includes Azure Functions, Azure Service Bus, and Azure Cosmos DB. The organization's policy requires that all inter-service communication remain within the Azure private network and that no PaaS service endpoint be accessible from the public internet. Which two controls are required to implement this network isolation requirement?
+A security architect is designing security requirements for an Azure PaaS environment that includes 
+Azure Functions, Azure Service Bus, and Azure Cosmos DB. The organization's policy requires that all 
+inter-service communication remain within the Azure private network and that no PaaS service endpoint 
+be accessible from the public internet. 
+
+Which two controls are required to implement this network isolation requirement?
 
 Select two options below.
 
@@ -39,6 +44,8 @@ The required isolation has two parts:
 
 Together, these controls keep communication between Azure Functions, Service Bus, and Cosmos DB on private paths within the virtual network or Azure backbone network.
 
+---
+
 ## Why OPTION 02 is correct
 
 Azure Functions distinguishes inbound networking from outbound networking:
@@ -51,14 +58,22 @@ Therefore, selecting a private-network-capable plan, configuring inbound private
 
 ## Why OPTION 04 is correct
 
-Azure Private Link creates a private endpoint with a private IP address in the virtual network for the target PaaS service. A private endpoint alone may limit connectivity to private IP use, but the policy requires no public endpoint access. Disabling public network access on both Service Bus and Cosmos DB closes the public ingress path.
+Azure Private Link creates a private endpoint with a private IP address in the virtual network for the target PaaS service. 
+A private endpoint alone may limit connectivity to private IP use, but the policy requires no public endpoint access. 
+Disabling public network access on both Service Bus and Cosmos DB closes the public ingress path.
 
-For Azure Service Bus, public network access can be disabled in the namespace networking settings. Azure Cosmos DB supports private endpoints and can similarly restrict access to private IP paths.
+For Azure Service Bus, public network access can be disabled in the namespace networking settings. 
+Azure Cosmos DB supports private endpoints and can similarly restrict access to private IP paths.
+
+---
 
 ## Why the unselected answers are incorrect
 
 - **OPTION 01 - incorrect.** Azure Firewall Premium can inspect and filter traffic, including FQDN traffic, but enabling it and adding application rules does not by itself create private endpoints or disable public network access on Service Bus or Cosmos DB. FQDN rules are firewall controls for egress traffic, not a substitute for Private Link or public-network-access disablement.
+
 - **OPTION 03 - incorrect.** The legacy Consumption plan does not support a private endpoint or outbound virtual network integration. NSG rules can control traffic at the virtual-network or subnet level, but they do not provide the function app a private endpoint or directly remove public access to PaaS endpoints such as Service Bus and Cosmos DB.
+
+---
 
 ## References
 
