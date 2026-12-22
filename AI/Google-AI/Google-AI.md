@@ -49,3 +49,10 @@
 
 ---
 
+# Gemini Subscriptions
+
+[Gemini Subscriptions](https://gemini.google/de/subscriptions/?hl=de)    
+
+[Gemini Free vs. Pro vs. Ultra: Don't Waste Your Money! Paul J Lipsky](https://www.youtube.com/watch?v=eglZFyzqu_M)
+
+---
