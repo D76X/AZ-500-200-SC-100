@@ -158,8 +158,20 @@ You don't have to pick one over the other: keep **VS Code** as your primary edit
 already does well, and use the **Antigravity extension** (and/or CLI/app) for agentic refactors, research, 
 and verification—migrating only if you find you rarely touch VS Code-exclusive tooling.
 
-> Refs:
+---
+
+# Antigravity
+
+[Which Antigravity surface should I use? 2.0 vs CLI vs IDE vs SDK Google Antigravity](https://www.youtube.com/watch?v=04IqH38SlOI)
+
+[How To Use Antigravity In VS Code - Tutorial GuideRealm](https://www.youtube.com/watch?v=zj3S6Mdh8MQ)  
 
 [Google Antigravity: Can It Replace VS Code? Zero to MVP](https://www.youtube.com/watch?v=yRvvN2vosn8)  
+
+[The 5 Google Antigravity Features That Put You Ahead of 99% of AI Users Ali H. Salem](https://www.youtube.com/watch?v=8HVwFgct87M)  
+
+[Google Antigravity Explained for Normal People (Full Tutorial) Paul J Lipsky](https://www.youtube.com/watch?v=oBaT-wo9RTY)  
+
+[Google Antigravity vs VSCode (2026) – Why Developers Are Switching Back HMD Tech](https://www.youtube.com/watch?v=MaCpVIaidn4)  
 
 ---

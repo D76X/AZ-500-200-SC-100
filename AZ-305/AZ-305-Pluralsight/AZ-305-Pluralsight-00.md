@@ -1,5 +1,5 @@
 
-[Exam: Designing Microsoft Azure Infrastructure Solutions (AZ-305)](https://app.pluralsight.com/assessment-pe/microsoft-cybersecurity-architect-sc-100/exam)
+[Exam: Designing Microsoft Azure Infrastructure Solutions (AZ-305)](https://app.pluralsight.com/assessment-pe/designing-microsoft-azure-infrastructure-solutions-az-305/exam)
 
 Each attempt is randomly generated. Retake the exam to gain confidence.
 You have 14 days to complete each attempt before it expires.

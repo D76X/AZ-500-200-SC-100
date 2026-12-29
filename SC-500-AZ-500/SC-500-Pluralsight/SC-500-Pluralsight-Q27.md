@@ -55,11 +55,14 @@ Deploying the internal-only apps in a separate Container Apps environment create
 
 ## Why each unselected answer is incorrect
 
-- **OPTION 01 — Managed identity plus internal ingress for the internal apps in the same environment:** This does satisfy credential-free Cosmos DB authentication and makes the internal apps inaccessible from outside the environment. However, it does not isolate the internal apps from the public-facing app. Apps in the same Container Apps environment can discover and communicate with one another through app names or FQDNs, and internal ingress is still reachable from every app in that environment. A compromised public API could therefore attempt to reach the internal apps.
+- **OPTION 01 — Managed identity plus internal ingress for the internal apps in the same environment:** 
+This does satisfy credential-free Cosmos DB authentication and makes the internal apps inaccessible from outside the environment. However, it does not isolate the internal apps from the public-facing app. Apps in the same Container Apps environment can discover and communicate with one another through app names or FQDNs, and internal ingress is still reachable from every app in that environment. A compromised public API could therefore attempt to reach the internal apps.
 
-- **OPTION 02 — Dapr mutual TLS plus external ingress:** Dapr service invocation provides mutual-TLS authentication and encryption between Dapr sidecars, but that is an application/protocol service communication feature, not a substitute for network segmentation. It does not provide credential-free Cosmos DB authorization, and external ingress controls where the public API accepts inbound traffic rather than preventing a compromised API from initiating outbound calls to internal apps.
+- **OPTION 02 — Dapr mutual TLS plus external ingress:** 
+Dapr service invocation provides mutual-TLS authentication and encryption between Dapr sidecars, but that is an application/protocol service communication feature, not a substitute for network segmentation. It does not provide credential-free Cosmos DB authorization, and external ingress controls where the public API accepts inbound traffic rather than preventing a compromised API from initiating outbound calls to internal apps.
 
-- **OPTION 03 — Key Vault connection string plus an NSG applied directly to the environment:** A Cosmos DB connection string stored and referenced through Key Vault may keep the secret out of ordinary application configuration, but it is still key- or connection-string-based authentication rather than the requested managed-identity/RBAC authentication. In addition, an NSG should be associated with the Container Apps environment's VNet subnet, not treated as a direct application of isolation to a shared environment. Keeping all apps in one environment would still allow internal environment-scoped communication.
+- **OPTION 03 — Key Vault connection string plus an NSG applied directly to the environment:** 
+A Cosmos DB connection string stored and referenced through Key Vault may keep the secret out of ordinary application configuration, but it is still key- or connection-string-based authentication rather than the requested managed-identity/RBAC authentication. In addition, an NSG should be associated with the Container Apps environment's VNet subnet, not treated as a direct application of isolation to a shared environment. Keeping all apps in one environment would still allow internal environment-scoped communication.
 
 ## References
 
