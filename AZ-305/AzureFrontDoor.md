@@ -2,6 +2,8 @@
 
 [Microsoft Azure Front Door Deep Dive John Savill's Technical Training](https://www.youtube.com/watch?v=DHiZbIks9i0)  
 
+[Azure Front Door Resiliency Deep Dive and Architecting for Mission Critical John Savill's Technical Training](https://www.youtube.com/watch?v=ufxFlmjS9dU) 
+
 ---
 
 > Refs
