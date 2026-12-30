@@ -1,4 +1,27 @@
-[Exam Practice: Cloud and AI Security Engineer Associate (SC-500)](https://app.pluralsight.com/assessment-pe/cloud-and-ai-security-engineer-associate-sc-500/intro)  
+# Answer to Q30
+
+The three best-fitting options are **OPTION 03**, **OPTION 06**, and **OPTION 05**.
+
+### Explanation of the Correct Choices
+
+The solution requires a multi-stage process using Azure Data Collection Rules (DCR) data flows to achieve granular cost control and real-time analytics needs:
+
+1.  **OPTION 03: Configure a custom log table using the Logs Ingestion API and a data collection rule, defining a custom schema for ClaimsPortal.**
+    *   **Why it's correct:** Since ClaimsPortal uses a custom, on-premises log format that does not match any built-in Sentinel table, the Logs Ingestion API is the mandatory starting point. It allows the team to define a precise, custom schema for the raw, verbose data structure, fulfilling requirement 1.
+    *   **References:** [https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview?googsrc=ai-uk]
+
+2.  **OPTION 06: Route only the audit-relevant records through an ingestion-time transformation into an Analytics-plan custom table.**
+    *   **Why it's correct:** This step directly addresses requirement 2. By using an ingestion-time transformation within the DCR, only the security-relevant audit events are parsed and sent to the high-cost, high-query tier (`Analytics-plan`). This ensures these critical events are available for near-real-time KQL querying, while the noise is filtered out immediately upon ingestion, saving query costs.
+    *   **References:** [https://techcommunity.microsoft.com/blog/coreinfrastructureandsecurityblog/optimize-azure-log-costs-split-tables-and-use-the-auxiliary-tier-with-dcr/4439560?googsrc=ai-uk]
+
+3.  **OPTION 05: Route the remaining diagnostic records through a separate data flow into an Auxiliary-plan custom table.**
+    *   **Why it's correct:** This is the cost optimization step, addressing requirement 3. The high-volume, low-value diagnostic noise is filtered out by the DCR and streamed into a separate table provisioned in the cheaper `Auxiliary-plan` tier. This meets the requirement of retaining the data cheaply while limiting its analytical query capability to minimize billing.
+    *   **References:** [https://www.linkedin.com/posts/cnemnom_microsoftsentinel-azuremonitor-auxiliarylogs-activity-7341452105049673729-ezT5?googsrc=ai-uk]
+
+### Why the Unselected Options are Incorrect
+
+*   **OPTION 01 (OfficeActivity connector):** This connector is specifically designed for Microsoft 365/Office 365 audit data and cannot ingest or structure an arbitrary, custom-formatted, on-premises log file from ClaimsPortal.
+*   **OPTION 02 & OPTION 04 (Full Analytics-plan + Time-based transition):** Relying on the interactive-to-archive transition after 90 days (Options 02 and 04) only manages *storage aging* cost, not the immediate *ingestion* cost. Ingesting 800 GB/day of pure diagnostic noise at the full Analytics-tier rate is prohibitively expensive, regardless of subsequent storage tiering. The solution must reduce the ingress volume at the source.  
 
 Each attempt is randomly generated. Retake the exam to gain confidence.
 You have 14 days to complete each attempt before it expires.
