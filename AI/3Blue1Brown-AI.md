@@ -2,6 +2,10 @@
 
 [Attention in transformers, step-by-step | Deep Learning Chapter 6 3Blue1Brown](https://www.youtube.com/watch?v=eMlx5fFNoYc)  
 
+[How might LLMs store facts | Deep Learning Chapter 7 3Blue1Brown](https://www.youtube.com/watch?v=9-Jl0dxWQs8)  
+
+[Attention in transformers, step-by-step | Deep Learning Chapter 6 3Blue1Brown](https://www.youtube.com/watch?v=eMlx5fFNoYc)   
+
 [Transformers, the tech behind LLMs | Deep Learning Chapter 5 3Blue1Brown](https://www.youtube.com/watch?v=wjZofJX0v4M&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&index=7)  
 
 [Backpropagation calculus | Deep Learning Chapter 4 3Blue1Brown](https://www.youtube.com/watch?v=tIeHLnjs5U8&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&index=5)   
