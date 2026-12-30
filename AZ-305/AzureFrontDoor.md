@@ -103,4 +103,59 @@ specific servers.
 
 ---
 
+# What is the difference between Azure Front Door and Azure Traffic Manager? Can they be used together? How?
+
+`Azure Front Door is a Layer 7 reverse proxy, CDN, and WAF for HTTP(S) traffic`, while 
+`Azure Traffic Manager is a DNS-based global traffic router` that directs clients straight 
+to endpoints.
+
+You can combine them by placing Traffic Manager in front of Azure Front Door for extra failover redundancy. 
+
+[1] (https://learn.microsoft.com/en-us/azure/frontdoor/best-practices?googsrc=ai-uk), 
+[2] (https://medium.com/silenttech/azure-traffic-manager-vs-front-door-3ef4e5580cf9?googsrc=ai-uk), 
+[3] (https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/overview?googsrc=ai-uk), 
+[4] (https://www.m365.fm/learn/course/azure-architecture-professional/azure-front-door-vs-traffic-manager/?googsrc=ai-uk)
+
+### Key Differences
+
+| Dimension | Azure Front Door | Azure Traffic Manager |
+| :--- | :--- | :--- |
+| **How it routes** | Anycast edge proxy; terminates client connections and opens separate connections to origins | DNS-based (CNAME/answers); clients connect directly to the target endpoint |
+| **Traffic & protocols** | Global HTTP(S) (Layer 7) | Global DNS routing; fits non-HTTP(S) endpoints and simple global failover |
+| **Edge features** | Caching, compression, TLS offload/managed certs, WAF, path-based routing, session affinity | None (no proxy inspection, caching, TLS termination, or WAF) |
+| **Failover behavior** | Fast, proxy-level rerouting across PoPs without waiting on DNS TTLs | Bound by probe intervals, DNS TTL, and client DNS caching |
+
+## Can You Use Them Together? How?
+
+Yes—for mission-critical setups that need an escape hatch if Front Door itself has an outage. 
+
+[1] (https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/overview?googsrc=ai-uk), 
+[2] (https://learn.microsoft.com/en-us/azure/frontdoor/best-practices?googsrc=ai-uk)
+
+1. Put Traffic Manager in front of Front Door: 
+Point your custom domain's CNAME at Traffic Manager so it acts as the top-level router.
+
+2. Define primary and backup paths: 
+Use weighted routing to send normal traffic to Front Door, and keep a secondary path 
+(such as another router, Azure Application Gateway, or a partner CDN) ready.
+
+3. Control failover carefully: 
+Microsoft's Global Routing Redundancy guidance recommends turning off Traffic Manager endpoint 
+monitoring in this pattern and using explicit procedures to switch traffic when the primary path goes down.
+
+4. Lock down origins: 
+Restrict your origins so they only accept traffic coming through Front Door (when using Front Door's edge features). 
+
+[1] (https://learn.microsoft.com/en-us/azure/frontdoor/best-practices?googsrc=ai-uk), 
+[2] (https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/overview?googsrc=ai-uk)
+
+- One rule to avoid: 
+`Don't put Traffic Manager behind Azure Front Door`. 
+For most apps, picking one is simpler—check the Azure Front Door Best Practices guide and 
+the Azure Load Balancing Options overview before adding extra DNS hops. 
+
+[1] (https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/load-balancing-overview?googsrc=ai-uk), 
+[2] (https://learn.microsoft.com/en-us/azure/frontdoor/best-practices?googsrc=ai-uk), 
+[3] (https://azuredown.com/guides/azure-traffic-manager-front-door?googsrc=ai-uk)
+
 ---

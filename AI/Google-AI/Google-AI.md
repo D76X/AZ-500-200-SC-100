@@ -164,6 +164,8 @@ and verification—migrating only if you find you rarely touch VS Code-exclusive
 
 [Which Antigravity surface should I use? 2.0 vs CLI vs IDE vs SDK Google Antigravity](https://www.youtube.com/watch?v=04IqH38SlOI)
 
+[People Are Doing Incredible Things with Antigravity + Neon (12 Real Examples) Paul J Lipsky](https://www.youtube.com/watch?v=rysij0jFDDM&t=28s) 
+
 [How To Use Antigravity In VS Code - Tutorial GuideRealm](https://www.youtube.com/watch?v=zj3S6Mdh8MQ)  
 
 [Google Antigravity: Can It Replace VS Code? Zero to MVP](https://www.youtube.com/watch?v=yRvvN2vosn8)  

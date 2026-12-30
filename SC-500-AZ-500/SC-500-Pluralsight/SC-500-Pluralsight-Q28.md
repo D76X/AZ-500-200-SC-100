@@ -7,7 +7,15 @@ You have 14 days to complete each attempt before it expires.
 
 # Q28
 
-A company has registered several AI agents in Microsoft Entra Agent ID. The agents use their own agent identities to call an internal line-of-business API on an automated schedule. The security team requires access to be blocked automatically whenever Microsoft Entra ID Protection determines that one of these agent identities has reached its highest compromise-risk level. The policy must apply only to the specified agent identities when they access the internal API, without applying to human users. Which configuration meets these requirements?
+A company has registered several AI agents in Microsoft Entra Agent ID. 
+The agents use their own agent identities to call an internal line-of-business API on an automated schedule. 
+The security team requires access to be blocked automatically whenever Microsoft Entra ID Protection determines 
+that one of these agent identities has reached its highest compromise-risk level. 
+
+The policy must apply only to the specified agent identities when they access the internal API, 
+without applying to human users. 
+
+Which configuration meets these requirements?
 
 Select one answer option below.
 
@@ -25,13 +33,17 @@ Create a Conditional Access policy targeting the selected agent identities, sele
 ### OPTION 04
 Create a workload-identity Conditional Access policy for the agents, configure a named location for the corporate network, and block High service-principal risk
 
-# ANSWER
+---
+
+# ANSWER 
 
 **OPTION 03: Create a Conditional Access policy targeting the selected agent identities, select the protected resource, configure the Agent risk condition for High risk, and block access.**
 
 ## Why the selected answer is correct
 
-- The agents authenticate with their own agent identities and call the API on a schedule, with no signed-in human user. This is the **autonomous agent/application-only** access pattern. For this pattern, the access-token subject is the agent identity, so the policy must target **Agents** and select the individual agent identities rather than users or workload identities.
+- The agents authenticate with their own agent identities and call the API on a schedule, 
+with no signed-in human user. This is the **autonomous agent/application-only** access pattern. 
+For this pattern, the access-token subject is the agent identity, so the policy must target **Agents** and select the individual agent identities rather than users or workload identities.
 
 - Microsoft Entra ID Protection determines the agent compromise risk, and the agent identity policy exposes the **Agent risk (Preview)** condition. Configure it for **High** so the policy is enforced when an identity reaches the highest configured risk level.
 
@@ -69,5 +81,35 @@ This does not use the agent identity assignment and Agent risk condition. Micros
 7. [Conditional Access for agents - Microsoft Learn](https://learn.microsoft.com/entra/identity/conditional-access/agent-id) - Distinguishes delegated access, application-only agent identity access, and agent-user access, and explains that policies must match the token subject.
 
 8. [Microsoft Entra ID Protection and risky agents - Microsoft Learn](https://learn.microsoft.com/entra/id-protection/concept-risky-agents) - Explains that Microsoft Entra ID Protection detects anomalous agent behavior and evaluates agent compromise risk.
+
+---
+
+# The autonomous agent/application-only access pattern
+
+The autonomous agent / application-only access pattern lets an AI agent 
+authenticate and call APIs as itself—without a signed-in user—using OAuth 
+client credentials flows and application permissions. 
+
+In Microsoft Entra ID, the agent identity serves as both the actor and subject of the token, making it ideal for background jobs, overnight summaries, and automated reconciliations. [1] (https://learn.microsoft.com/en-us/entra/agent-id/agent-autonomous-app-oauth-flow?googsrc=ai-uk), [2] (https://learn.microsoft.com/en-us/startups/build/identity-management/access-patterns-controls?googsrc=ai-uk), [3] (https://www.shareplicity.com/blog/conditional-access-for-ai-agents.html?googsrc=ai-uk), [4] (https://www.cognativ.com/blog/ai-agent-permissions/?googsrc=ai-uk)
+
+How It Works
+
+• No user context: Nobody signs in or approves each step; tokens are requested with client credentials (secrets, certificates, or Federated Identity Credentials / managed identities).
+• Agent identity vs. blueprint (Entra ID): Single-instance agents can request tokens directly with a shared client ID and blueprint credentials, while multi-instance setups use an agent identity blueprint to exchange a token (T1) and impersonate a single-tenant child agent identity via fmi_path.
+• SDK / sidecar usage: For autonomous calls in Agent Identities: Autonomous Patterns and Interactive Agents, passing AgentIdentity on its own (without AgentUsername or AgentUserId) acquires an application token for that agent identity. [1] (https://learn.microsoft.com/en-us/entra/msidweb/agent-id-sdk/agent-identities?googsrc=ai-uk), [2] (https://learn.microsoft.com/en-us/entra/agent-id/agent-autonomous-app-oauth-flow?googsrc=ai-uk), [3] (https://www.shareplicity.com/blog/conditional-access-for-ai-agents.html?googsrc=ai-uk)
+
+When to Use It (vs. Alternatives)
+
+• App-only / Autonomous agent: Scheduled or event-driven tasks that need broad or non-user-scoped access (e.g., summarizing system events overnight or reconciling inventory).
+• Delegated access: Interactive assistants acting on behalf of a signed-in user, where effective access shouldn't exceed that user's rights.
+• Service principal / Managed identity: Non-agent workloads or Azure-hosted apps that don't need agent-specific lifecycle or governance controls. [1] (https://learn.microsoft.com/en-us/startups/build/identity-management/access-patterns-controls?googsrc=ai-uk), [2] (https://www.cognativ.com/blog/ai-agent-permissions/?googsrc=ai-uk)
+
+Security & Governance Controls
+
+• Give each agent its own identity: Avoid sharing one API key or service account across agents so audit trails stay clear and revoking one agent doesn't break others. [1] (https://www.cognativ.com/blog/ai-agent-permissions/?googsrc=ai-uk)
+• Admin consent & least privilege: Grant only the application permissions required for downstream APIs and enforce admin consent. [1] (https://learn.microsoft.com/en-us/entra/msidweb/agent-id-sdk/agent-identities?googsrc=ai-uk)
+• Conditional Access & risk policies: Use Secure autonomous agents with Conditional Access to target agent identities directly—such as blocking unapproved agents, allowing specific blueprints/attributes (start in report-only mode), or blocking high-risk agents. [1] (https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-autonomous-agents?googsrc=ai-uk)
+• Watch the blueprint blast radius: Because child agent identities depend on their parent blueprint and tenant boundaries, disabling or misconfiguring a blueprint can take down all of its child agents. [1] (https://docs.azure.cn/en-us/entra/identity/monitoring-health/scenario-health-agent-id-autonomous-sign-ins?googsrc=ai-uk), [2] (https://learn.microsoft.com/en-us/entra/agent-id/agent-autonomous-app-oauth-flow?googsrc=ai-uk)
+For a broader overview of when to pick app-only over delegated or managed-identity patterns, see Access patterns and controls for AI agents. [1] (https://learn.microsoft.com/en-us/startups/build/identity-management/access-patterns-controls?googsrc=ai-uk)
 
 ---

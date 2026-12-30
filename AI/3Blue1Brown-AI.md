@@ -26,8 +26,12 @@
 
 ---
 
+# Entropy and Compression
+
 [Reinventing Entropy | Compression is Intelligence Part 1 3Blue1Brown](https://www.youtube.com/watch?v=l6DKRf-fAAM&t=1s)  
 
 [But what is cross-entropy? | Compression is Intelligence Part 2 3Blue1Brown](https://youtu.be/GlYgs6v2YfU?si=H7YiFAkK6W0Bjz4m)  
+
+[This algorithm changed how I think about compression | Compression is Intelligence, part 3 3Blue1Brown](https://www.youtube.com/watch?v=qbsb9DpdZ6s)  
 
 ---

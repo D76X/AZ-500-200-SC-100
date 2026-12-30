@@ -6,7 +6,12 @@ Each attempt is randomly generated. Retake the exam to gain confidence.
 
 # Q06
 
-A company needs to deploy a new public-facing web application. The development team uses .NET and wants a Platform-as-a-Service (PaaS) solution that manages the underlying operating system, handles automatic scaling, and offers integrated deployment slots for testing. What Azure service should you recommend for this solution?
+A company needs to deploy a new public-facing web application. 
+The development team uses .NET and wants a Platform-as-a-Service (PaaS) solution 
+that manages the underlying operating system, handles automatic scaling, and offers 
+integrated deployment slots for testing. 
+
+What Azure service should you recommend for this solution?
 
 Select one answer option below.
 
@@ -28,7 +33,11 @@ Azure Virtual Machines
 **Correct Answer: Azure App Service**
 
 **Explanation:**
-Azure App Service is the recommended service because it is a pure Platform-as-a-Service (PaaS) offering that perfectly matches all the requirements. It abstracts away the underlying OS management (PaaS benefit), automatically handles scaling (auto-scaling feature), and natively supports deployment slots. Deployment slots allow the team to stage and test the application in a parallel environment before swapping traffic over, ensuring zero downtime and mitigating risk for public-facing applications. Furthermore, it has robust, first-class support for .NET development.
+Azure App Service is the recommended service because it is a pure Platform-as-a-Service (PaaS) 
+offering that perfectly matches all the requirements. It abstracts away the underlying OS management 
+(PaaS benefit), automatically handles scaling (auto-scaling feature), and natively supports deployment slots. 
+Deployment slots allow the team to stage and test the application in a parallel environment before swapping 
+traffic over, ensuring zero downtime and mitigating risk for public-facing applications. Furthermore, it has robust, first-class support for .NET development.
 
 **Why the other options are incorrect:**
 
