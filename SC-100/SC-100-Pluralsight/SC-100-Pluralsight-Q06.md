@@ -283,16 +283,28 @@ on deterministic columns.
 Secure enclaves bridge that gap safely:
 
 1. Attestation (Proof of Trust). 
-Before sending any keys, your client application verifies through an attestation service (like Microsoft Azure Attestation) that the enclave is genuine, untampered, and running on trusted hardware.
+Before sending any keys, your client application verifies through an attestation service 
+like Microsoft Azure Attestation that the enclave is genuine, untampered, and running on trusted hardware.
 
-2. Secure Key Transfer. Once verified, the client driver establishes an encrypted channel directly into the enclave and passes the Column Encryption Key (CEK) inside.
-3. In-Enclave Processing. The database engine delegates the query evaluation to the enclave. Inside this protected memory space, the enclave decrypts the data, runs the comparison or sorting logic, and passes only the encrypted result or boolean match back out to the main database engine.
-4. Zero Exposure. Neither the surrounding SQL Server process, the Windows/Linux host OS, nor a sysadmin inspecting memory dumps can read what happens inside the enclave.
+2. Secure Key Transfer. 
+Once verified, the client driver establishes an encrypted channel directly into the enclave and 
+passes the Column Encryption Key (CEK) inside.
 
-Types of Enclaves in Azure SQL
+3. In-Enclave Processing. 
+The database engine delegates the query evaluation to the enclave. 
+Inside this protected memory space, the enclave decrypts the data, runs the comparison or 
+sorting logic, and passes only the encrypted result or boolean match back out to the main database engine.
+
+4. Zero Exposure. 
+Neither the surrounding SQL Server process, the Windows/Linux host OS, nor a sysadmin 
+inspecting memory dumps can read what happens inside the enclave.
+
+## Types of Enclaves in Azure SQL
 
 Azure SQL supports two main underlying technologies to create these isolated memory boundaries:
-• Virtualization-Based Security (VBS) Enclaves. Software-defined enclaves isolated by the hypervisor (Hyper-V). They are widely available across standard Azure SQL Database tiers without requiring specialized hardware.
+
+- Virtualization-Based Security (VBS) Enclaves. Software-defined enclaves isolated by the hypervisor (Hyper-V). They are widely available across standard Azure SQL Database tiers without requiring specialized hardware.
+
 • Intel Software Guard Extensions (SGX) Enclaves. Hardware-level enclaves built directly into Intel Xeon processors, encrypting the enclave's memory directly on the CPU package. (Available on specific DC-series hardware configurations in Azure SQL).
 
 Key Benefits Beyond Querying
@@ -302,19 +314,5 @@ If you are evaluating secure enclaves for your architecture, let me know:
 • Whether you are using Azure SQL Database or Azure SQL Managed Instance
 • Your current pricing/hardware tier (e.g., General Purpose, Business Critical, vCore vs. DTU)
 I can help you check enclave compatibility and configuration steps.
-
----
-
-# Microsoft Azure Attestation
-
-[Microsoft Azure Attestation](https://learn.microsoft.com/en-us/azure/attestation/overview)
-
-[Episode How to use Azure confidential VM guest attestation - Video](https://learn.microsoft.com/en-us/shows/inside-azure-for-it/how-to-use-azure-confidential-vm-guest-attestation)  
-
-[Guest attestation for confidential VMs on Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/manage/guest-attestation-confidential-vm?view=azloc-2609&tabs=attestation-client)  
-
-[confidential-computing-cvm-guest-attestation - GitHub](https://github.com/Azure/confidential-computing-cvm-guest-attestation)
-
-[Attestation Claim sets](https://learn.microsoft.com/en-us/azure/attestation/claim-sets)  
 
 ---
