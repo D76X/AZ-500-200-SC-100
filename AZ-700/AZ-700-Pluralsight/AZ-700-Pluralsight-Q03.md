@@ -43,3 +43,32 @@ Why the other choices fall short
 • First option: Putting Azure Firewall in every spoke is costly and fragments policy management; NSGs only on NICs is harder to maintain than subnet-level rules.
 • Second option: Azure Firewall doesn't sit at spoke subnet boundaries like an NSG, and NSGs can't be applied directly at the VNet level.
 • Fourth option: NSGs don't live at the hub-VNet policy layer in place of spoke segmentation, and Azure Firewall isn't deployed at the Application Gateway layer.
+
+---
+
+## Gemma 4: Final Answer and Detailed Explanation
+
+**Selected Answer: OPTION 03**
+
+**Explanation of Correctness:**
+Option 03 provides the most effective defense-in-depth strategy for a complex hub-and-spoke topology by centralizing security controls where they are most effective and cost-efficient.
+
+1.  **Azure Firewall in the Hub VNet:** Centralizing the Azure Firewall in the hub VNet is best practice. This minimizes the number of required appliances and ensures that all inter-spoke and internet-bound traffic passes through a single, high-inspection point for centralized filtering.
+2.  **NSGs at Subnet Level in Spokes:** Implementing Network Security Groups (NSGs) at the subnet level provides precise micro-segmentation. This allows teams to apply granular security rules (e.g., allowing only port 443 from the Web Tier subnet to the API Tier subnet) without the complexity and overhead of applying rules to every individual Network Interface Card (NIC).
+3.  **WAF on Application Gateway:** Placing the Web Application Firewall (WAF) at the Azure Application Gateway layer ensures that Layer 7 protection (mitigating common web attacks like SQL injection and XSS) is applied directly to the web application entry point, which is where the risk is highest.
+4.  **DDoS Protection Standard on Public-Facing VNets:** Applying DDoS Protection Standard only to public-facing VNets (especially the Hub and spokes hosting critical services) ensures that services are protected against volumetric attacks, exceeding the basic protection provided by Azure by default.
+
+**Why Unselected Options are Incorrect:**
+
+*   **OPTION 01:** Placing Azure Firewall in *every* spoke is prohibitively costly and creates policy management sprawl, negating the benefit of centralization. Limiting NSGs only to NICs is cumbersome and less manageable than subnet-level policies.
+*   **OPTION 02:** Azure Firewall cannot be implemented at arbitrary subnet boundaries like a "Firewall Appliance" and NSGs cannot be applied at the entire VNet level (they must be applied to a subnet or NIC).
+*   **OPTION 04:** Relying solely on NSGs in the hub network for policy enforcement neglects the advanced stateful and application-layer inspection capabilities provided by Azure Firewall. Furthermore, placing Azure Firewall *at* the Application Gateway level is architecturally incorrect; they are complementary services, not replacements for each other.
+
+**References:**
+*   [1] Azure Networking Security Best Practices (general guidance on hub-spoke architecture).
+*   [2] Microsoft Learn documentation on Network Security Group implementation and subnet boundaries.
+*   [3] Microsoft Azure DDoS Protection Reference Architectures detail which resources require Standard protection.
+***
+
+---
+
